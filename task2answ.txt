@@ -1,0 +1,3 @@
+Count of infos - 12
+Count of errors - 5
+Count of warnings - 4
