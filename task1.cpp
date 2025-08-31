@@ -10,8 +10,8 @@ struct Student {
 };
 
 int main() {
-    std::fstream in ("task1.txt", std::ios_base::in);
-    std::fstream out ("task1answ.txt", std::ios_base::out);
+    std::ifstream in ("task1.txt");
+    std::ofstream out ("task1answ.txt");
     std::vector<Student> vec;
     std::string line;
     while (getline(in, line)) {
@@ -31,4 +31,6 @@ int main() {
     for (int i = 0; i < vec.size(); ++i) {
         out << vec[i].m_name << " : " << vec[i].m_grade << std::endl;
     }
+    in.close();
+    out.close();
 }

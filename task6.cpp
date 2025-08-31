@@ -6,8 +6,8 @@
 #include <vector>
 
 int main() {
-    std::fstream in ("task6.txt", std::ios_base::in);
-    std::fstream out ("task6answ.txt", std::ios_base::out);
+    std::ifstream in ("task6.txt");
+    std::ofstream out ("task6answ.txt");
     std::unordered_map<std::string, int> mp;
     std::vector<std::string> words;
     while (in) {
@@ -21,4 +21,6 @@ int main() {
     for (int i = 0; i < words.size(); ++i) {
         out << words[i] << " - " << mp[words[i]] << std::endl;
     }
+    in.close();
+    out.close();
 }

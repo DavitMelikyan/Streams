@@ -5,8 +5,8 @@
 #include <sstream>
 
 int main() {
-    std::fstream in ("task7.txt", std::ios_base::in);
-    std::fstream out ("task7answ.json", std::ios_base::out);
+    std::ifstream in ("task7.csv");
+    std::ofstream out ("task7answ.json");
     std::vector<std::string> categories;
     std::vector<std::vector<std::string>> words;
     std::string line;
@@ -21,7 +21,7 @@ int main() {
         std::stringstream ss(line);
         std::vector<std::string> linevec;
         while (getline(ss, word, ',')) {
-            linevec.push_back(word);
+            linevec.push_back(std::move(word));
         }
         words.push_back(linevec);
     }
@@ -32,7 +32,11 @@ int main() {
         out << "  {";
         for (int j = 0; j < categories.size(); ++j) {
             out << "\"" << categories[j] << "\": ";
-            out << "\"" << words[i][j] << "\"";
+            if (std::all_of(words[i][j].begin(), words[i][j].end(), ::isdigit)) {
+                out << words[i][j];
+            } else {
+                out << "\"" << words[i][j] << "\"";
+            }
             if (j < categories.size() - 1) out << ", ";
         }
         out << "}";
@@ -40,4 +44,6 @@ int main() {
         out << std::endl;
     }
     out << "]" << std::endl;
+    in.close();
+    out.close();
 }

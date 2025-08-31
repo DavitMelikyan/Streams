@@ -5,8 +5,8 @@
 #include <sstream>
 
 int main() {
-    std::fstream in ("task3.txt", std::ios_base::in);
-    std::fstream out ("task3answ.txt", std::ios_base::out);
+    std::ifstream in ("task3.txt");
+    std::ofstream out ("task3answ.txt");
     std::unordered_set<std::string> st;
     while (in) {
         std::string word;
@@ -18,4 +18,6 @@ int main() {
             out << word << " ";
         }
     }
+    in.close();
+    out.close();
 }

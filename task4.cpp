@@ -23,11 +23,13 @@ void decypher(char& c) {
 }
 
 int main() {
-    std::fstream in ("task4.txt", std::ios_base::in);
-    std::fstream out ("task4answ.txt");
+    std::ifstream in ("task4.txt");
+    std::ofstream out ("task4answ.txt");
     char c;
     while (in.get(c)) {
         cypher(c);
         out << c;
     }
+    in.close();
+    out.close();
 }

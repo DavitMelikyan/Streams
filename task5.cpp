@@ -3,8 +3,8 @@
 #include <string>
 
 int main() {
-    std::fstream in ("task5.txt", std::ios_base::in);
-    std::fstream out ("task5answ.txt", std::ios_base::out);
+    std::ifstream in ("task5.txt");
+    std::ofstream out ("task5answ.txt");
     std::string res;
     getline(in, res);
     std::string line;
@@ -34,4 +34,6 @@ int main() {
         if (carry) res.insert(res.begin(), carry + '0');
     }
     out << res;
+    in.close();
+    out.close();
 }

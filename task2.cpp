@@ -5,9 +5,9 @@
 #include <sstream>
 
 int main() {
-    std::fstream in ("task2.txt", std::ios_base::in);
-    std::fstream out ("task2answ.txt", std::ios_base::out);
-    std::fstream errs ("task2errors.txt", std::ios_base::out);
+    std::ifstream in ("task2.txt");
+    std::ofstream out ("task2answ.txt");
+    std::ofstream errs ("task2errors.txt");
     std::vector<std::string> infos;
     std::vector<std::string> errors;
     std::vector<std::string> warnings;
@@ -33,4 +33,7 @@ int main() {
     for (int i = 0; i < errors.size(); ++i) {
         errs << errors[i] << std::endl;
     }
+    in.close();
+    out.close();
+    errs.close();
 }
